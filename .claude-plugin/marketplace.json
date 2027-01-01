@@ -10,7 +10,7 @@
       "name": "dev-skills-pack",
       "source": "./",
       "description": "25 bundled skills (ck:backend-development, ck:frontend-development, ck:ui-ux-pro-max, ck:databases, ck:debug, ck:test, ck:git, ck:plan, and more).",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ]
 }

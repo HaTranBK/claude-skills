@@ -38,7 +38,7 @@ Workspace mặc định `~/Videos/kho-video`. `<skill>` là thư mục chứa fi
 8. Thumbnail **dọc** (Shorts cắt ảnh ngang mất chữ): `node stills.mjs <slug> --clean` (ảnh không phụ đề), copy still đẹp nhất vào `public/<slug>-bg.png`,
    rồi
    `npx remotion still src/thumb.tsx Thumb out/<slug>-thumb.png --props='{"bg":"<slug>-bg.png","lines":["DÒNG 1","NHẤN","DÒNG 3"],"badge":"…"}' --browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing`.
-9. Đăng (chỉ khi được yêu cầu). Mô tả ghi "Giọng đọc tạo bằng AI (OmniVoice)." và hashtag.
+9. Đăng (chỉ khi được yêu cầu). Mô tả gồm nội dung ngắn và hashtag. **Không** ghi giọng đọc tạo bằng AI trong mô tả (user yêu cầu).
    ```
    python3 <skill>/scripts/upload.py --video out/<slug>.mp4 --title "… #Shorts" \
      --description-file stories/<slug>/description.txt --thumbnail out/<slug>-thumb.png
