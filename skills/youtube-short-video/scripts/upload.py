@@ -71,8 +71,6 @@ goto_url('https://studio.youtube.com/channel/%s/videos/upload?d=ud' % C['channel
 set_file('ytcp-uploads-dialog input[type=file][name=Filedata]', C['video'])
 set_text(D + '#title-textarea #textbox', C['title'])
 set_text(D + '#description-textarea #textbox', C['description'])
-if C['thumbnail']:
-    set_file('ytcp-thumbnail-uploader input[type=file]', C['thumbnail']); time.sleep(8)
 click(D + 'tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]', 'not-made-for-kids radio')
 
 label = "(document.querySelector('ytcp-uploads-dialog span.progress-label')||{}).innerText||''"
@@ -97,6 +95,16 @@ goto_url(shorts); time.sleep(8)
 row = js("([...document.querySelectorAll('ytcp-video-row')].map(r=>r.innerText).find(t=>t.includes(%s)))||''" % json.dumps(C['title']))
 want = {'public': ('Công khai', 'Public'), 'unlisted': ('Không công khai', 'Unlisted'), 'private': ('Riêng tư', 'Private')}[C['visibility']]
 if not any(w in row.split('\n') or w in row.split('\t') for w in want): stop('row does not show %s: %r (url %s)' % (want, row, url))
+if C['thumbnail']:
+    # Set from the edit page and saved: a thumbnail set inside the upload dialog did not stick.
+    vid = url.rstrip('/').split('/')[-1]
+    if not vid: stop('published, but no video url was read, so the thumbnail is not set')
+    goto_url('https://studio.youtube.com/video/%s/edit' % vid); time.sleep(10)
+    set_file('ytcp-thumbnail-uploader input[type=file]', C['thumbnail']); time.sleep(12)
+    save = 'ytcp-button#save'
+    if js(q(save) + '.getAttribute("aria-disabled")') == 'true': stop('published at %s, but YouTube did not take the thumbnail' % url)
+    click(save, 'save button'); time.sleep(10)
+    if js(q(save) + '.getAttribute("aria-disabled")') != 'true': stop('published at %s, but the thumbnail did not save' % url)
 print('DONE %s %s' % (C['visibility'], url))
 '''
 
