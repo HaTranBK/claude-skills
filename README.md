@@ -1,6 +1,6 @@
 # claude-skills
 
-A Claude Code **plugin marketplace** bundling 24 skills, extracted from the
+A Claude Code **plugin marketplace** bundling 25 skills, extracted from the
 [image_generator](https://github.com/HaTranBK/image_generator) project's `.claude/skills` directory.
 
 ## Install
@@ -12,7 +12,7 @@ In Claude Code, run:
 /plugin install dev-skills-pack@claude-skills
 ```
 
-That adds this repo as a marketplace and installs the `dev-skills-pack` plugin, which brings all 24 skills below into your session.
+That adds this repo as a marketplace and installs the `dev-skills-pack` plugin, which brings all 25 skills below into your session.
 
 To update later:
 
@@ -49,6 +49,7 @@ To update later:
 | `ck:threejs` | Build 3D web apps with Three.js (WebGL/WebGPU) |
 | `ck:ui-styling` | Style UIs with shadcn/ui (Radix UI + Tailwind) — themes, dark mode, design systems |
 | `ck:ui-ux-pro-max` | UI/UX design intelligence — styles, palettes, font pairings, charts, stacks |
+| `youtube-short-video` | Make a Vietnamese YouTube Short (paper-cutout 3D, AI voice, captions, thumbnail) and upload it. Needs the `feature-guide` plugin; its voice model is CC BY-NC 4.0 (non-commercial) |
 
 ## Layout
 

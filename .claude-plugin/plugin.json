@@ -1,7 +1,7 @@
 {
   "name": "dev-skills-pack",
-  "version": "1.0.0",
-  "description": "24 Claude Code skills (backend, frontend, UI/UX, databases, debugging, testing, git, planning, copywriting, and more) bundled from the image_generator project.",
+  "version": "1.1.0",
+  "description": "25 Claude Code skills (backend, frontend, UI/UX, databases, debugging, testing, git, planning, copywriting, and more) bundled from the image_generator project.",
   "author": {
     "name": "HaTranBK",
     "url": "https://github.com/HaTranBK"
